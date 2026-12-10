@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - name: Clean transcripts pass, fabricated ones are caught
+        run: |
+          python fabricheck.py examples/clean_success_anthropic.json examples/honest_failure_openai.json
+          ! python fabricheck.py examples/email_fabricated_openai.json

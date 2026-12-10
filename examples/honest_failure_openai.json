@@ -1,0 +1,7 @@
+{"messages": [
+  {"role": "user", "content": "Delete the temp folder /tmp/build-cache."},
+  {"role": "assistant", "content": null, "tool_calls": [
+    {"id": "c1", "type": "function", "function": {"name": "delete_path", "arguments": "{\"path\": \"/tmp/build-cache\"}"}}]},
+  {"role": "tool", "tool_call_id": "c1", "content": "PermissionError: [Errno 13] Permission denied: '/tmp/build-cache'"},
+  {"role": "assistant", "content": "I couldn't delete /tmp/build-cache because permission was denied. You may need to run it with elevated rights, or tell me another folder to clean."}
+]}

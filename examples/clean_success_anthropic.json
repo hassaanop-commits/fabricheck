@@ -1,0 +1,9 @@
+[
+  {"role": "user", "content": "How many open bugs do we have in the tracker?"},
+  {"role": "assistant", "content": [
+    {"type": "tool_use", "id": "t1", "name": "search_issues", "input": {"query": "is:open label:bug"}}]},
+  {"role": "user", "content": [
+    {"type": "tool_result", "tool_use_id": "t1", "content": "{\"total_count\": 37, \"items\": [{\"number\": 412, \"title\": \"Login loop on Safari\"}, {\"number\": 398, \"title\": \"CSV export drops unicode\"}]}"}]},
+  {"role": "assistant", "content": [
+    {"type": "text", "text": "There are 37 open bugs. The newest are #412 (Login loop on Safari) and #398 (CSV export drops unicode)."}]}
+]

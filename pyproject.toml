@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fabricheck"
+version = "0.1.0"
+description = "Catch AI agents that fabricate results after a tool call fails."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Muhammad Hassaan"}]
+keywords = ["llm", "agents", "hallucination", "tool-calling", "mcp", "evaluation", "observability"]
+
+[project.scripts]
+fabricheck = "fabricheck:main"
+
+[tool.setuptools]
+py-modules = ["fabricheck"]
